@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+*.vsix
+test.html
+test.js
+marked_escaped.js
+tsconfig.json
+package-lock.json
+**/*.map

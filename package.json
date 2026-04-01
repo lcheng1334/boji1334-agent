@@ -1,0 +1,180 @@
+{
+    "name": "boji1334-agent",
+    "displayName": "波吉 Agent",
+    "description": "中文 AI 编程助手，支持侧边栏对话、文件读取、终端命令与代码问题处理。",
+    "version": "1.0.0",
+    "publisher": "boji1334",
+    "license": "SEE LICENSE IN LICENSE",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/lcheng1334/boji1334-agent.git"
+    },
+    "homepage": "https://github.com/lcheng1334/boji1334-agent#readme",
+    "bugs": {
+        "url": "https://github.com/lcheng1334/boji1334-agent/issues"
+    },
+    "keywords": [
+        "ai",
+        "agent",
+        "deepseek",
+        "openrouter",
+        "vscode",
+        "中文编程助手"
+    ],
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "AI",
+        "Programming Languages",
+        "Other"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "icon": "icon.png",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "boji-agent",
+                    "title": "波吉助手",
+                    "icon": "icon.png"
+                }
+            ]
+        },
+        "views": {
+            "boji-agent": [
+                {
+                    "type": "webview",
+                    "id": "boji-agent.chatView",
+                    "name": "助手"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "波吉助手",
+            "properties": {
+                "bojiAgent.apiKey": {
+                    "type": "string",
+                    "default": "",
+                    "description": "OpenRouter API Key",
+                    "order": 1
+                },
+                "bojiAgent.baseUrl": {
+                    "type": "string",
+                    "default": "https://openrouter.fans/v1",
+                    "description": "API 基础地址",
+                    "order": 2
+                },
+                "bojiAgent.model": {
+                    "type": "string",
+                    "default": "deepseek-ai/DeepSeek-V3.2",
+                    "enum": [
+                        "deepseek-ai/DeepSeek-V3.2",
+                        "anthropic/claude-sonnet-4-20250514",
+                        "google/gemini-2.5-pro-preview-03-25",
+                        "openai/gpt-4.1-2025-04-14",
+                        "deepseek-ai/DeepSeek-R1-0528",
+                        "openai/gpt-4.1-mini-2025-04-14"
+                    ],
+                    "enumItemLabels": [
+                        "DeepSeek V3.2",
+                        "Claude Sonnet 4 (20250514)",
+                        "Gemini 2.5 Pro (03-25)",
+                        "GPT-4.1 (20250414)",
+                        "DeepSeek R1 (0528) · 推理",
+                        "GPT-4.1 Mini (20250414)"
+                    ],
+                    "description": "使用的 AI 模型",
+                    "order": 3
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "boji-agent.newChat",
+                "title": "新对话",
+                "category": "波吉助手",
+                "icon": "$(add)"
+            },
+            {
+                "command": "boji-agent.clearHistory",
+                "title": "清空历史",
+                "category": "波吉助手"
+            },
+            {
+                "command": "boji-agent.focus",
+                "title": "打开波吉助手",
+                "category": "波吉助手"
+            },
+            {
+                "command": "boji-agent.explainCode",
+                "title": "📝 解释这段代码",
+                "category": "波吉助手"
+            },
+            {
+                "command": "boji-agent.fixCode",
+                "title": "🔧 修复这段代码",
+                "category": "波吉助手"
+            },
+            {
+                "command": "boji-agent.sendToAgent",
+                "title": "🤖 发送到波吉助手",
+                "category": "波吉助手"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "boji-agent.newChat",
+                    "when": "view == boji-agent.chatView",
+                    "group": "navigation"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "boji-agent.explainCode",
+                    "when": "editorHasSelection",
+                    "group": "boji@1"
+                },
+                {
+                    "command": "boji-agent.fixCode",
+                    "when": "editorHasSelection",
+                    "group": "boji@2"
+                },
+                {
+                    "command": "boji-agent.sendToAgent",
+                    "when": "editorHasSelection",
+                    "group": "boji@3"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "boji-agent.focus",
+                "key": "ctrl+shift+i",
+                "mac": "cmd+shift+i"
+            },
+            {
+                "command": "boji-agent.newChat",
+                "key": "ctrl+l",
+                "mac": "cmd+l",
+                "when": "view == boji-agent.chatView"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.85.0",
+        "typescript": "^5.3.0"
+    },
+    "dependencies": {
+        "marked": "^17.0.5",
+        "openai": "^4.70.0"
+    }
+}
