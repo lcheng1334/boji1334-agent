@@ -190,6 +190,32 @@ function resetResponse() {
   state.currentAiContent = '';
 }
 
+function buildWaitingMarkup(title, detail) {
+  return (
+    '<div class="waiting-shell">' +
+      '<div class="waiting-icon" aria-hidden="true"></div>' +
+      '<div class="waiting-content">' +
+        '<div class="waiting-title-row">' +
+          '<strong class="waiting-label">' + escapeHtml(title) + '</strong>' +
+          '<div class="thinking-dots" aria-hidden="true"><span></span><span></span><span></span></div>' +
+        '</div>' +
+        '<span class="waiting-detail">' + escapeHtml(detail) + '</span>' +
+        '<div class="waiting-track" aria-hidden="true"><span></span></div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function setWaitingState(run, title, detail) {
+  if (!run || state.currentAiContent.trim()) {
+    return;
+  }
+
+  run.response.classList.remove('error');
+  run.response.classList.add('waiting');
+  run.response.innerHTML = buildWaitingMarkup(title, detail);
+}
+
 function addUserMessage(text) {
   ensureThreadStarted();
 
@@ -231,22 +257,17 @@ function createAgentRun() {
       '<div class="message-state running">思考中</div>' +
     '</div>' +
     '<div class="activity-stream"></div>' +
-    '<div class="message-bubble agent-bubble waiting">' +
-      '<div class="thinking-inline">' +
-        '<div class="thinking-copy">' +
-          '<strong>正在思考</strong>' +
-          '<span>正在分析需求并准备输出结果</span>' +
-        '</div>' +
-        '<div class="thinking-dots" aria-hidden="true"><span></span><span></span><span></span></div>' +
-      '</div>' +
-    '</div>';
+    '<div class="message-bubble agent-bubble waiting"></div>';
 
   messagesEl.appendChild(wrapper);
+
+  const response = wrapper.querySelector('.agent-bubble');
+  response.innerHTML = buildWaitingMarkup('正在思考', '正在分析需求并准备输出结果');
 
   return {
     root: wrapper,
     activity: wrapper.querySelector('.activity-stream'),
-    response: wrapper.querySelector('.agent-bubble'),
+    response,
     state: wrapper.querySelector('.message-state'),
     thinking: null,
     lastTool: null
@@ -540,8 +561,11 @@ window.addEventListener('message', (event) => {
       state.currentRun.lastTool = createToolCard(msg.toolCall);
       state.currentRun.activity.appendChild(state.currentRun.lastTool);
       if (!state.currentAiContent.trim()) {
-        state.currentRun.response.classList.remove('waiting');
-        state.currentRun.response.innerHTML = '<div class="tool-placeholder">正在调用工具并整理结果...</div>';
+        setWaitingState(
+          state.currentRun,
+          '正在调用工具',
+          (msg.toolCall && msg.toolCall.name ? `${msg.toolCall.name} 已启动` : '工具已启动') + '，正在读取结果并整理回复'
+        );
       }
       scrollToBottom();
       break;
@@ -554,6 +578,13 @@ window.addEventListener('message', (event) => {
       result.className = 'tool-result';
       result.textContent = String(msg.toolCall.result).slice(0, 800);
       state.currentRun.lastTool.appendChild(result);
+      if (!state.currentAiContent.trim()) {
+        setWaitingState(
+          state.currentRun,
+          '正在整理结果',
+          (msg.toolCall && msg.toolCall.name ? `${msg.toolCall.name} 已完成` : '工具已返回') + '，正在生成最终回复'
+        );
+      }
       scrollToBottom();
       break;
 

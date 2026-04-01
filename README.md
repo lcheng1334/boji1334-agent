@@ -25,7 +25,7 @@
 
 1. 在 VS Code 中打开命令面板
 2. 执行 `Extensions: Install from VSIX...`
-3. 选择打包产物 `boji1334-agent-1.0.0.vsix`
+3. 选择打包产物 `boji1334-agent-1.0.1.vsix`
 
 ### 方式二：本地开发调试
 

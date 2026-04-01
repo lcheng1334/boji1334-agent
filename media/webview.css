@@ -424,6 +424,7 @@ button {
 }
 
 .message-bubble {
+  position: relative;
   width: 100%;
   padding: 13px 15px;
   border: 1px solid var(--border-strong);
@@ -443,6 +444,7 @@ button {
 }
 
 .agent-bubble.waiting {
+  overflow: hidden;
   border-color: color-mix(in srgb, var(--accent) 28%, var(--border-strong));
   background:
     radial-gradient(circle at top right, rgba(58, 153, 245, 0.1), transparent 34%),
@@ -454,20 +456,65 @@ button {
   background: rgba(255, 96, 96, 0.08);
 }
 
-.tool-placeholder {
-  color: var(--muted);
-}
-
-.thinking-inline {
+.waiting-shell {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 14px;
 }
 
+.waiting-icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 74%, #ffffff);
+  box-shadow:
+    0 0 0 0 rgba(58, 153, 245, 0.32),
+    0 0 18px rgba(58, 153, 245, 0.24);
+  animation: waiting-pulse 1.6s infinite ease-out;
+}
+
+.waiting-content,
 .thinking-copy {
   display: grid;
   gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.waiting-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.waiting-label {
+  font-size: 13px;
+}
+
+.waiting-detail {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.waiting-track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.waiting-track span {
+  position: absolute;
+  inset: 0 auto 0 -36%;
+  width: 36%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(58, 153, 245, 0), rgba(58, 153, 245, 0.88), rgba(143, 224, 255, 0.92));
+  animation: waiting-slide 1.25s infinite ease-in-out;
 }
 
 .thinking-copy strong {
@@ -500,6 +547,10 @@ button {
 
 .thinking-dots span:nth-child(3) {
   animation-delay: 0.32s;
+}
+
+.tool-placeholder {
+  color: var(--muted);
 }
 
 .activity-stream {
@@ -845,6 +896,36 @@ td {
   40% {
     opacity: 1;
     transform: translateY(-2px) scale(1);
+  }
+}
+
+@keyframes waiting-slide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+@keyframes waiting-pulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(58, 153, 245, 0.34),
+      0 0 18px rgba(58, 153, 245, 0.22);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 10px rgba(58, 153, 245, 0),
+      0 0 22px rgba(58, 153, 245, 0.3);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(58, 153, 245, 0),
+      0 0 18px rgba(58, 153, 245, 0.22);
   }
 }
 

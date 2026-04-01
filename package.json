@@ -2,7 +2,7 @@
     "name": "boji1334-agent",
     "displayName": "波吉 Agent",
     "description": "中文 AI 编程助手，支持侧边栏对话、文件读取、终端命令与代码问题处理。",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "publisher": "boji1334",
     "license": "SEE LICENSE IN LICENSE",
     "repository": {
